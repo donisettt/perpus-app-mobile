@@ -38,12 +38,18 @@ class LoginController extends GetxController {
     isLoading.value = false;
 
     if (user != null) {
-      // Simpan session (id user atau nama) ke GetStorage
+      // Simpan session (id user, nama, dan userId) ke GetStorage
       box.write('token', 'logged_in_${user.id}');
       box.write('userName', user.nama);
+      box.write('userId', user.id); // 👈 TAMBAHAN INI UNTUK PROFILE
 
-      Get.offAllNamed(Routes.HOME);
-      Get.snackbar("Sukses", "Selamat Datang ${user.nama}");
+      Get.offAllNamed(Routes.MAIN);
+      Get.snackbar(
+        "Sukses",
+        "Selamat Datang ${user.nama}",
+        backgroundColor: Colors.green,
+        colorText: Colors.white,
+      );
     } else {
       Get.snackbar(
         "Gagal",
@@ -52,5 +58,12 @@ class LoginController extends GetxController {
         colorText: Colors.white,
       );
     }
+  }
+
+  @override
+  void onClose() {
+    emailC.dispose();
+    passC.dispose();
+    super.onClose();
   }
 }
