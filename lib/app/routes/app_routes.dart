@@ -5,5 +5,8 @@ abstract class Routes {
   static const MAIN = '/main';
   static const HOME = '/home';
   static const CATEGORY = '/category';
+  static const BOOK_DETAIL = '/book-detail';
   static const PROFILE = '/profile';
+  static const LIBRARY = '/library';
+  static const STATISTICS = '/statistics';
 }

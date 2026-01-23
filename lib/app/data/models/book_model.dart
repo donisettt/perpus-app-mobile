@@ -8,6 +8,7 @@ class Book {
   final String? publishedDate;
   final double? rating;
   final String? category;
+  final String? previewLink;
 
   Book({
     required this.id,
@@ -19,6 +20,7 @@ class Book {
     this.publishedDate,
     this.rating,
     this.category,
+    this.previewLink,
   });
 
   factory Book.fromJson(Map<String, dynamic> json) {
@@ -42,6 +44,7 @@ class Book {
       publishedDate: volumeInfo['publishedDate'],
       rating: volumeInfo['averageRating']?.toDouble(),
       category: categories?.isNotEmpty == true ? categories!.first : null,
+      previewLink: volumeInfo['previewLink'],
     );
   }
 
@@ -56,6 +59,7 @@ class Book {
       'publishedDate': publishedDate,
       'rating': rating,
       'category': category,
+      'previewLink': previewLink,
     };
   }
 }

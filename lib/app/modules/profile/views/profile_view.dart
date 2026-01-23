@@ -21,7 +21,6 @@ class ProfileView extends GetView<ProfileController> {
         return SingleChildScrollView(
           child: Column(
             children: [
-              // Header with gradient
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(

@@ -57,7 +57,6 @@ class CategoryView extends GetView<CategoryController> {
               ),
             ),
             onPressed: () {
-              // TODO: Implement filter
             },
           ),
           const SizedBox(width: 12),
@@ -200,7 +199,6 @@ class CategoryView extends GetView<CategoryController> {
   Widget _buildBookCard(Book book) {
     return GestureDetector(
       onTap: () {
-        // TODO: Navigate to book detail
         Get.snackbar(
           'Book Selected',
           book.title,

@@ -8,21 +8,23 @@ class SplashController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Simulasi loading 2 detik lalu cek sesi
     Future.delayed(const Duration(seconds: 2), () {
       checkSession();
     });
   }
 
   void checkSession() {
-    // Cek apakah ada token tersimpan
-    if (box.hasData('token')) {
-      // Jika ada, langsung ke Home (TODO: Buat Home nanti)
-      // Untuk sementara kita arahkan ke Login dulu atau print info
-      Get.offAllNamed(Routes.LOGIN);
-      print("User sudah login sebelumnya");
+    // Cek apakah ada token dan userId tersimpan
+    final token = box.read('token');
+    final userId = box.read('userId');
+
+    if (token != null && userId != null) {
+      // Jika ada session, langsung ke Main (Home)
+      print("User sudah login sebelumnya - ID: $userId");
+      Get.offAllNamed(Routes.MAIN);
     } else {
-      // Jika tidak ada, ke Login
+      // Jika tidak ada session, ke Login
+      print("User belum login, arahkan ke Login");
       Get.offAllNamed(Routes.LOGIN);
     }
   }

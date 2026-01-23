@@ -16,7 +16,6 @@ void main() async {
       theme: ThemeData(
         primaryColor: AppColors.primary,
         scaffoldBackgroundColor: AppColors.background,
-        // Font default bisa diset disini jika perlu
       ),
     ),
   );

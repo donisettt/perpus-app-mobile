@@ -4,10 +4,7 @@ import '../models/book_model.dart';
 
 class ApiService {
   static const String _baseUrl = 'https://www.googleapis.com/books/v1';
-
-  // Anda bisa mendapatkan API key gratis di https://console.cloud.google.com
-  // Untuk demo, kita bisa menggunakan tanpa API key (dengan limit request)
-  static const String? _apiKey = null; // Ganti dengan API key Anda jika ada
+  static const String? _apiKey = null;
 
   // Fetch books by subject/category
   Future<List<Book>> fetchBooksByCategory(
@@ -18,7 +15,7 @@ class ApiService {
       final queryParams = {
         'q': 'subject:$category',
         'maxResults': maxResults.toString(),
-        'langRestrict': 'id', // Prioritas bahasa Indonesia
+        'langRestrict': 'id',
         'orderBy': 'relevance',
         if (_apiKey != null) 'key': _apiKey!,
       };

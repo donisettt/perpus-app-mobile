@@ -9,9 +9,14 @@ class HomeController extends GetxController {
   final apiService = ApiService();
 
   var currentNavIndex = 0.obs;
-  var currentTabIndex = 0.obs; // 0: Books, 1: Novel, 2: Comic
+  var currentTabIndex = 0.obs;
   var userName = "".obs;
   var isLoading = false.obs;
+
+  // Search related
+  var searchQuery = "".obs;
+  var searchResults = <Book>[].obs;
+  var isSearching = false.obs;
 
   // Observable lists untuk books
   var classXiBooks = <Book>[].obs;
@@ -53,57 +58,25 @@ class HomeController extends GetxController {
   ];
 
   final List<Map<String, dynamic>> novelsCategories = [
-    {
-      "name": "Romance",
-      "icon": 0xe87d, // favorite
-      "query": "romance novel love story",
-    },
+    {"name": "Romance", "icon": 0xe87d, "query": "romance novel love story"},
     {
       "name": "Fantasy",
-      "icon": 0xf0511, // auto_awesome
+      "icon": 0xf0511,
       "query": "fantasy novel magic adventure",
     },
-    {
-      "name": "Mystery",
-      "icon": 0xe8b6, // psychology
-      "query": "mystery thriller detective",
-    },
-    {
-      "name": "Sci-Fi",
-      "icon": 0xe8f4, // rocket_launch
-      "query": "science fiction futuristic",
-    },
-    {
-      "name": "Horror",
-      "icon": 0xf02e6, // sentiment_very_dissatisfied
-      "query": "horror scary supernatural",
-    },
+    {"name": "Mystery", "icon": 0xe8b6, "query": "mystery thriller detective"},
+    {"name": "Sci-Fi", "icon": 0xe8f4, "query": "science fiction futuristic"},
+    {"name": "Horror", "icon": 0xf02e6, "query": "horror scary supernatural"},
   ];
 
   final List<Map<String, dynamic>> comicsCategories = [
-    {
-      "name": "Action",
-      "icon": 0xe071, // sports_martial_arts
-      "query": "action comic superhero",
-    },
-    {
-      "name": "Adventure",
-      "icon": 0xe530, // explore
-      "query": "adventure comic journey",
-    },
-    {
-      "name": "Comedy",
-      "icon": 0xe7f2, // sentiment_satisfied
-      "query": "comedy comic funny humor",
-    },
-    {
-      "name": "Drama",
-      "icon": 0xe8cc, // theaters
-      "query": "drama comic emotional",
-    },
+    {"name": "Action", "icon": 0xe071, "query": "action comic superhero"},
+    {"name": "Adventure", "icon": 0xe530, "query": "adventure comic journey"},
+    {"name": "Comedy", "icon": 0xe7f2, "query": "comedy comic funny humor"},
+    {"name": "Drama", "icon": 0xe8cc, "query": "drama comic emotional"},
     {
       "name": "Slice of\nLife",
-      "icon": 0xe7ee, // local_cafe
+      "icon": 0xe7ee,
       "query": "slice of life daily comic",
     },
   ];
@@ -325,21 +298,47 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> searchBooks(String query) async {
-    if (query.isEmpty) return;
+  // Search functionality - dipanggil saat user mengetik
+  void onSearchChanged(String query) {
+    searchQuery.value = query;
 
-    isLoading.value = true;
+    if (query.length >= 3) {
+      searchBooks(query);
+    } else {
+      searchResults.clear();
+      isSearching.value = false;
+    }
+  }
+
+  // Clear search
+  void clearSearch() {
+    searchQuery.value = "";
+    searchResults.clear();
+    isSearching.value = false;
+  }
+
+  Future<void> searchBooks(String query) async {
+    if (query.isEmpty || query.length < 3) return;
+
+    isSearching.value = true;
     try {
-      final books = await apiService.searchBooks(query, maxResults: 10);
+      final books = await apiService.searchBooks(query, maxResults: 20);
+      searchResults.value = books;
       print('Found ${books.length} books for query: $query');
     } catch (e) {
       print('Error searching books: $e');
+      Get.snackbar(
+        'Error',
+        'Gagal mencari buku',
+        snackPosition: SnackPosition.BOTTOM,
+      );
     } finally {
-      isLoading.value = false;
+      isSearching.value = false;
     }
   }
 
   Future<void> refreshData() async {
+    clearSearch();
     await loadAllBooks();
   }
 
@@ -352,6 +351,7 @@ class HomeController extends GetxController {
     if (currentTabIndex.value == index) return;
 
     currentTabIndex.value = index;
+    clearSearch();
     loadAllBooks();
   }
 

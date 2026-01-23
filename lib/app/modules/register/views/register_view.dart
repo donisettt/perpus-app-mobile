@@ -54,7 +54,7 @@ class RegisterView extends GetView<RegisterController> {
                     ),
                     GestureDetector(
                       onTap: () {
-                         Get.back(); // Or Get.offNamed(Routes.LOGIN);
+                         Get.offNamed(Routes.LOGIN);
                       },
                       child: const Text(
                         "Log In",

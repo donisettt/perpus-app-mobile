@@ -49,7 +49,7 @@ class RegisterController extends GetxController {
         'password': pass,
       });
 
-      await Future.delayed(const Duration(seconds: 1)); // Efek loading
+      await Future.delayed(const Duration(seconds: 1));
       isLoading.value = false;
       
       Get.snackbar(

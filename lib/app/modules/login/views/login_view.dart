@@ -9,11 +9,10 @@ class LoginView extends GetView<LoginController> {
 
   @override
   Widget build(BuildContext context) {
-    // Determine screen size for responsiveness
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: AppColors.primary, // Mockup background matches primary color (approx)
+      backgroundColor: AppColors.primary,
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
@@ -22,7 +21,7 @@ class LoginView extends GetView<LoginController> {
             padding: const EdgeInsets.all(24.0),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(20), // Rounded corners like mockup
+              borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.1),
@@ -32,7 +31,7 @@ class LoginView extends GetView<LoginController> {
               ],
             ),
             child: Column(
-              mainAxisSize: MainAxisSize.min, // Wrap content
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // Title
@@ -43,11 +42,11 @@ class LoginView extends GetView<LoginController> {
                     fontSize: 28,
                     fontWeight: FontWeight.w900,
                     color: AppColors.text,
-                    fontFamily: 'Roboto', // Default fallback, presuming standard font
+                    fontFamily: 'Roboto',
                   ),
                 ),
                 const SizedBox(height: 8),
-                
+
                 // Subtitle: Don't have an account? Sign Up
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -58,8 +57,7 @@ class LoginView extends GetView<LoginController> {
                     ),
                     GestureDetector(
                       onTap: () {
-                         // Navigate to Register logic
-                         Get.toNamed(Routes.REGISTER);
+                        Get.toNamed(Routes.REGISTER);
                       },
                       child: const Text(
                         "Sign Up",
@@ -88,20 +86,35 @@ class LoginView extends GetView<LoginController> {
                 TextField(
                   controller: controller.emailC,
                   decoration: InputDecoration(
-                    hintText: "Loisbecket@gmail.com",
-                    hintStyle: TextStyle(color: Colors.black.withOpacity(0.7), fontWeight: FontWeight.normal),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    hintText: "Masukkan email",
+                    hintStyle: TextStyle(
+                      color: Colors.black.withOpacity(0.7),
+                      fontWeight: FontWeight.normal,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.grey, width: 0.5),
+                      borderSide: const BorderSide(
+                        color: Colors.grey,
+                        width: 0.5,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: Colors.grey.withOpacity(0.3), width: 1),
+                      borderSide: BorderSide(
+                        color: Colors.grey.withOpacity(0.3),
+                        width: 1,
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                      borderSide: const BorderSide(
+                        color: AppColors.primary,
+                        width: 1.5,
+                      ),
                     ),
                     filled: true,
                     fillColor: Colors.white,
@@ -120,37 +133,57 @@ class LoginView extends GetView<LoginController> {
                 ),
                 const SizedBox(height: 8),
                 // Password Input
-                Obx(() => TextField(
-                  controller: controller.passC,
-                  obscureText: controller.isObscure.value,
-                  decoration: InputDecoration(
-                    hintText: "•••••••",
-                    hintStyle: TextStyle(color: Colors.black.withOpacity(0.7), fontWeight: FontWeight.normal, letterSpacing: 2),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.grey, width: 0.5),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: Colors.grey.withOpacity(0.3), width: 1),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
-                    ),
-                    filled: true,
-                    fillColor: Colors.white,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        controller.isObscure.value ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                        color: Colors.grey,
-                        size: 20,
+                Obx(
+                  () => TextField(
+                    controller: controller.passC,
+                    obscureText: controller.isObscure.value,
+                    decoration: InputDecoration(
+                      hintText: "•••••••",
+                      hintStyle: TextStyle(
+                        color: Colors.black.withOpacity(0.7),
+                        fontWeight: FontWeight.normal,
+                        letterSpacing: 2,
                       ),
-                      onPressed: () => controller.isObscure.toggle(),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                          color: Colors.grey,
+                          width: 0.5,
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: Colors.grey.withOpacity(0.3),
+                          width: 1,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                          color: AppColors.primary,
+                          width: 1.5,
+                        ),
+                      ),
+                      filled: true,
+                      fillColor: Colors.white,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          controller.isObscure.value
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          color: Colors.grey,
+                          size: 20,
+                        ),
+                        onPressed: () => controller.isObscure.toggle(),
+                      ),
                     ),
                   ),
-                )),
+                ),
                 const SizedBox(height: 16),
 
                 // Remember Me + Forgot Password
@@ -159,12 +192,17 @@ class LoginView extends GetView<LoginController> {
                     SizedBox(
                       height: 24,
                       width: 24,
-                      child: Obx(() => Checkbox(
-                        value: controller.isRememberMe.value,
-                        activeColor: AppColors.primary,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                        onChanged: (val) => controller.isRememberMe.value = val ?? false,
-                      )),
+                      child: Obx(
+                        () => Checkbox(
+                          value: controller.isRememberMe.value,
+                          activeColor: AppColors.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          onChanged: (val) =>
+                              controller.isRememberMe.value = val ?? false,
+                        ),
+                      ),
                     ),
                     const SizedBox(width: 8),
                     const Text(
@@ -173,9 +211,7 @@ class LoginView extends GetView<LoginController> {
                     ),
                     const Spacer(),
                     GestureDetector(
-                      onTap: () {
-                        // TODO: Forgot password logic
-                      },
+                      onTap: () {},
                       child: const Text(
                         "Forgot Password ?",
                         style: TextStyle(
@@ -193,27 +229,37 @@ class LoginView extends GetView<LoginController> {
                 SizedBox(
                   width: double.infinity,
                   height: 50,
-                  child: Obx(() => ElevatedButton(
-                    onPressed: controller.isLoading.value ? null : () => controller.login(),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                  child: Obx(
+                    () => ElevatedButton(
+                      onPressed: controller.isLoading.value
+                          ? null
+                          : () => controller.login(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
+                      child: controller.isLoading.value
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : const Text(
+                              "Log In",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
-                    child: controller.isLoading.value
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                          )
-                        : const Text(
-                            "Log In",
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                          ),
-                  )),
+                  ),
                 ),
               ],
             ),

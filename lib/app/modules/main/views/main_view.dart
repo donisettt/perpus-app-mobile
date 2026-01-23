@@ -4,17 +4,18 @@ import '../../../theme/app_colors.dart';
 import '../../home/views/home_view.dart';
 import '../../profile/views/profile_view.dart';
 import '../controllers/main_controller.dart';
+import '../../library/views/library_view.dart';
+import '../../statistics/views/statistics_view.dart';
 
 class MainView extends GetView<MainController> {
   const MainView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // List of pages
     final List<Widget> pages = [
       const HomeView(),
-      _buildComingSoonPage('Feed', Icons.explore_rounded),
-      _buildComingSoonPage('Library', Icons.menu_book_rounded),
+      const StatisticsView(),
+      const LibraryView(),
       const ProfileView(),
     ];
 
@@ -57,9 +58,8 @@ class MainView extends GetView<MainController> {
                 label: "Home",
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.explore_outlined),
-                activeIcon: Icon(Icons.explore_rounded),
-                label: "Feed",
+                icon: Icon(Icons.bar_chart_rounded),
+                label: 'Statistics',
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.menu_book_outlined),
@@ -70,63 +70,6 @@ class MainView extends GetView<MainController> {
                 icon: Icon(Icons.person_outline_rounded),
                 activeIcon: Icon(Icons.person_rounded),
                 label: "Profile",
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildComingSoonPage(String title, IconData icon) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
-      body: SafeArea(
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 120,
-                height: 120,
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, size: 60, color: AppColors.primary),
-              ),
-              const SizedBox(height: 24),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.text,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Coming Soon',
-                style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
-              ),
-              const SizedBox(height: 32),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  'This feature is under development',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
               ),
             ],
           ),

@@ -34,14 +34,14 @@ class LoginController extends GetxController {
     // Cek ke SQLite
     var user = await dbHelper.login(email, pass);
 
-    await Future.delayed(const Duration(seconds: 1)); // Efek loading sebentar
+    await Future.delayed(const Duration(seconds: 1));
     isLoading.value = false;
 
     if (user != null) {
       // Simpan session (id user, nama, dan userId) ke GetStorage
       box.write('token', 'logged_in_${user.id}');
       box.write('userName', user.nama);
-      box.write('userId', user.id); // 👈 TAMBAHAN INI UNTUK PROFILE
+      box.write('userId', user.id);
 
       Get.offAllNamed(Routes.MAIN);
       Get.snackbar(
